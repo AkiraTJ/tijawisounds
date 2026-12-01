@@ -46,6 +46,10 @@ The Windows x64 release passed pluginval level 7. Local tests covered artist sel
 
 FabFilter Pro-Q 3 returned silence in the nested-host test. If a slot displays **Silent**, click its power button to bypass it. You can run Pro-Q 3 in a separate FL Studio Mixer slot.
 
+## Contributors
+
+- **OpenAI Codex** contributed to the VST3 implementation, testing, and documentation.
+
 ## License
 
 The project code is licensed under [AGPL-3.0-only](LICENSE.txt). JUCE is used under AGPLv3, and the bundled Steinberg VST 3 SDK uses its MIT terms. Rights to the original portrait remain with the artwork’s owner. Hosted third-party plugins use their own licenses.
