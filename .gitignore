@@ -1,0 +1,9 @@
+/build/
+/out/
+/.vs/
+CMakeUserPresets.json
+*.vst3
+*.user
+*.pdb
+*.obj
+JUCE-*.zip
