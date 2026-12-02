@@ -1,6 +1,6 @@
 # Build and test
 
-The project produces a 64-bit Windows VST3 audio effect.
+The project produces a 64-bit Windows VST3 audio effect and a standalone application.
 
 ## Requirements
 
@@ -24,6 +24,22 @@ CMake fetches JUCE at the pinned `8.0.12` tag. To use an existing JUCE 8.0.12 ch
 
 ```powershell
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64 "-DTAKEFORM_JUCE_DIR=C:/path/to/JUCE-8.0.12"
+```
+
+## Run without a DAW
+
+The same build also produces a standalone application:
+
+- `build/TakeformVocal_artefacts/Release/Standalone/tijawisounds.exe`
+
+Double-click it, open **Options** to select your audio input and output devices, then play or sing into the input. The standalone uses the same editor and processing as the VST3, so it is the fastest way to try the interface and listen to the chain without FL Studio.
+
+If CMake cannot find Visual Studio (for example when Visual Studio is installed outside the default location), build from a Developer PowerShell with Ninja:
+
+```powershell
+call "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat"
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build --target TakeformVocal_Standalone
 ```
 
 ## Run the smoke tests

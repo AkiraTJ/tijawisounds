@@ -25,18 +25,21 @@ juce_add_plugin(TakeformVocal
     PLUGIN_CODE TfVc
     PRODUCT_NAME "tijawisounds"
     DESCRIPTION "Vocal chain and preset processor"
-    FORMATS VST3
+    FORMATS VST3 Standalone
     VST3_CATEGORIES Fx
     COPY_PLUGIN_AFTER_BUILD FALSE)
 
 juce_add_binary_data(TijawiPortrait NAMESPACE TijawiPortrait HEADER_NAME TijawiPortrait.h
-    SOURCES Assets/Portrait.png)
+    SOURCES Assets/Portrait.png Assets/mini-portrait.png)
+juce_add_binary_data(TijawiFonts NAMESPACE TijawiFonts HEADER_NAME TijawiFonts.h
+    SOURCES Assets/NeueMachina-Light.otf Assets/NeueMachina-Regular.otf Assets/NeueMachina-Ultrabold.otf)
 target_sources(TakeformVocal PRIVATE
     Source/Chain.cpp Source/Presets.cpp Source/Rack.cpp Source/Processor.cpp Source/Editor.cpp)
 target_compile_definitions(TakeformVocal PUBLIC
     JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_PLUGINHOST_VST3=1)
 target_link_libraries(TakeformVocal PRIVATE
-    TijawiPortrait juce::juce_audio_processors juce::juce_recommended_config_flags)
+    TijawiPortrait TijawiFonts juce::juce_audio_processors juce::juce_audio_devices juce::juce_audio_utils
+    juce::juce_recommended_config_flags)
 
 option(TAKEFORM_BUILD_CHECKS "Build the processor smoke test" OFF)
 if(TAKEFORM_BUILD_CHECKS)
